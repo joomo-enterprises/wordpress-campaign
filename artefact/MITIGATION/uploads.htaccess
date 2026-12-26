@@ -1,0 +1,9 @@
+# Block PHP execution inside wp-content/uploads (Apache 2.4)
+# Drop this file at wp-content/uploads/.htaccess and keep AllowOverride limited
+# to FileInfo/Options for that path, or enforce the same rules in the vhost.
+<FilesMatch "\.(?i:php|phtml|php[0-9]|phar)$">
+    Require all denied
+</FilesMatch>
+Options -ExecCGI
+# Serve any leftover PHP source as plain text rather than executing it.
+AddType text/plain .php .phtml .phar

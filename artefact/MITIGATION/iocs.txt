@@ -1,0 +1,34 @@
+# WordPress campaign — indicators (Dec 2026)
+
+## Named vulnerabilities in the toolkit
+
+- CVE-2026-0740 — Ninja Forms File Uploads
+- CVE-2026-5718 — Drag and Drop Multiple File Upload for Contact Form 7
+- CVE-2026-13001 — Poodle Podcast Publisher
+- CVE-2026-18351 — Drag and Drop File Upload for Elementor Forms
+- CVE-2026-15748 — Forminator
+- CVE-2026-32475 — Elementor Pro
+- CVE-2026-81780 — Hash Form
+- CVE-2026-87902 — WordPress Core
+- CVE-2026-106125 — Sneeit Framework
+- No CVE assigned: Bricksforge, File Manager, Locate and Filter, Product Input Fields for WooCommerce, WP Event Aggregator
+
+## Persistence
+
+- Web shell named Alfa Team.
+- `.htaccess` in upload directories re-enabling PHP execution.
+- A second shell copy in `/wp-content/`.
+- Re-upload after plugin hourly cleanup — watch file-integrity, not just cleanup jobs.
+
+## Infrastructure
+
+- `103.69.197.43`, `103.69.197.44` — Indonesian university network, one OPNsense firewall.
+- Exposed attacker working files: 424 Python scripts, 50 shell scripts, 15 compiled scanners.
+- Build paths: `/Users/alireza/anbar/` (macOS), `/root/anbar/` (server).
+- Clock offset UTC+03:30 in the 22 December archive.
+- Seven of 15 scanners referenced an OpenCode temporary path (AI-assisted tooling hint).
+
+## Scale
+
+- 351,000+ sites scanned (Contact Form 7 Drag and Drop), 54,029 (Forminator), 24,995 (File Manager).
+- Six sites with web shells across five organisations.

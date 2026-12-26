@@ -1,0 +1,129 @@
+WordPress campaign audit — real install
+
+== 1. pristine WordPress ==
+WordPress campaign audit — December 2026
+root: /home/sardius/.hermes/cache/scratch/wp-real3
+
+named plugin set:
+  none of the named plugins installed
+
+uploads — executable content:
+  no uploads directory
+
+mu-plugins:
+  none
+
+recent PHP in wp-content (last 30 days):
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hero-colophon.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/page-soon.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-index-sidebar.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/archive-lead.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/navigation-overlay.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-index.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/cta-membership.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/archive-compact.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/archive-full.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-single-sidebar.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/events-list.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-page-sidebar.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/text-statement-wide.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-page.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/format-link.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-single.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-archive-sidebar.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/archive-standard.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/page-blog-home.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/cta-search.php
+
+Alfa Team / shell indicators:
+  no indicator strings found
+
+Remediation: patch or remove named plugins, forbid PHP execution in uploads at the
+web-server level, hunt shells in wp-content and mu-plugins, review logs for 22 Dec.
+rc=0
+
+== 2. with Forminator plugin from wordpress.org ==
+WordPress campaign audit — December 2026
+root: /home/sardius/.hermes/cache/scratch/wp-real3
+
+named plugin set:
+  PRESENT: forminator  version 1.59.1  — REVIEW against the fixed release
+
+uploads — executable content:
+  no uploads directory
+
+mu-plugins:
+  none
+
+recent PHP in wp-content (last 30 days):
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hero-colophon.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/page-soon.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-index-sidebar.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/archive-lead.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/navigation-overlay.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-index.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/cta-membership.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/archive-compact.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/archive-full.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-single-sidebar.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/events-list.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-page-sidebar.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/text-statement-wide.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-page.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/format-link.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-single.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-archive-sidebar.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/archive-standard.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/page-blog-home.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/cta-search.php
+
+Alfa Team / shell indicators:
+  no indicator strings found
+
+Remediation: patch or remove named plugins, forbid PHP execution in uploads at the
+web-server level, hunt shells in wp-content and mu-plugins, review logs for 22 Dec.
+rc=1
+
+== 3. with a planted shell and PHP-enabling .htaccess ==
+WordPress campaign audit — December 2026
+root: /home/sardius/.hermes/cache/scratch/wp-real3
+
+named plugin set:
+  PRESENT: forminator  version 1.59.1  — REVIEW against the fixed release
+
+uploads — executable content:
+  PHP IN UPLOADS: /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/uploads/2026/12/x.php
+  WARNING: .htaccess enables PHP: /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/uploads/.htaccess
+      1:php_flag engine on
+
+mu-plugins:
+  none
+
+recent PHP in wp-content (last 30 days):
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hero-colophon.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/page-soon.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-index-sidebar.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/archive-lead.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/navigation-overlay.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-index.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/cta-membership.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/archive-compact.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/archive-full.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-single-sidebar.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/events-list.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-page-sidebar.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/text-statement-wide.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-page.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/format-link.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-single.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/hidden-archive-sidebar.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/archive-standard.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/page-blog-home.php
+  /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/themes/ipsum/patterns/cta-search.php
+
+Alfa Team / shell indicators:
+  FOUND: /home/sardius/.hermes/cache/scratch/wp-real3/wp-content/uploads/2026/12/x.php
+
+Remediation: patch or remove named plugins, forbid PHP execution in uploads at the
+web-server level, hunt shells in wp-content and mu-plugins, review logs for 22 Dec.
+rc=1
